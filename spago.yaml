@@ -1,9 +1,29 @@
 package:
+  name: assert
   dependencies:
     - console
     - effect
     - prelude
-  name: assert
+  test:
+    main: Test.Main
+    dependencies:
+      - exceptions
 workspace:
   packageSet:
-    registry: 73.3.0
+    registry: 77.10.1
+  extraPackages:
+    console:
+      git: "https://github.com/0x000000000000000000001/phpurs-console.git"
+      ref: "master"
+    effect:
+      git: "https://github.com/0x000000000000000000001/phpurs-effect.git"
+      ref: "master"
+    exceptions:
+      git: "https://github.com/0x000000000000000000001/phpurs-exceptions.git"
+      ref: "master"
+    prelude:
+      git: "https://github.com/0x000000000000000000001/phpurs-prelude.git"
+      ref: "master"
+    unsafe-coerce:
+      git: "https://github.com/0x000000000000000000001/phpurs-unsafe-coerce.git"
+      ref: "master"
