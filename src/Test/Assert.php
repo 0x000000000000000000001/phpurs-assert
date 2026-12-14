@@ -1,27 +1,20 @@
 <?php
+declare(strict_types=1);
 
-$assertImpl = function ($message, $success) {
-    return function () use ($message, $success) {
-        if (!$success) {
-            throw new \Exception($message);
-        }
-    };
-};
+function assertImpl(string $message, bool $success): void
+{
+    if (!$success) {
+        throw new \Exception($message);
+    }
+}
 
-$checkThrows = function ($fn) {
-    return function () use ($fn) {
-        try {
-            // fn :: Unit -> a. The JS FFI calls fn() with an implicit
-            // undefined; PHP closures require the argument, so pass null
-            // as the Unit value. Compiled lambdas ignore it anyway.
-            $fn(null);
-            return false;
-        } catch (\Throwable $e) {
-            return true;
-        }
-    };
-};
-
-$exports['assertImpl'] = $assertImpl;
-$exports['checkThrows'] = $checkThrows;
-return $exports;
+function checkThrows(callable $fn): bool
+{
+    try {
+        // fn :: Unit -> a; pass null as the Unit value since PHP closures require the argument.
+        $fn(null);
+        return false;
+    } catch (\Throwable) {
+        return true;
+    }
+}
